@@ -273,7 +273,7 @@ def _call_groq(
     *,
     temperature: float = 0.85,
 ) -> dict[str, Any]:
-    client = Groq(api_key=os.environ["GROQ_API_KEY"])
+    assert os.environ.get("GROQ_API_KEY"), "GROQ_API_KEY not set"; client = Groq(api_key=os.environ["GROQ_API_KEY"])
     resp = client.chat.completions.create(
         model=GROQ_MODEL,
         messages=[
